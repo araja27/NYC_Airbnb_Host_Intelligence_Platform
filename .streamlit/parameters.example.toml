@@ -1,0 +1,13 @@
+[warehouse]
+host = "your-warehouse.example.org"
+port = 3306
+database = "airbnb_dw_run01"
+user = "your_read_only_user"
+password = ""
+
+[chroma]
+host = "127.0.0.1"
+port = 8000
+
+[openai]
+api_key = ""
