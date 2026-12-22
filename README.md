@@ -8,7 +8,7 @@ This project helps Airbnb hosts in New York City explore market prices, compare 
 
 | | Host Intelligence & Warehouse Analytics | Guest Concierge & RAG |
 |---|---|---|
-| Start with | [How prices are compared](warehouse/README.md) | [How answers are grounded](concierge/README.md) |
+| Start with | [How prices are compared](warehouse/README.md) | [How answers are created](concierge/README.md) |
 | Follow the code | [Extract](warehouse/src/airbnb_warehouse/extract_oltp.py) → [Transform](warehouse/src/airbnb_warehouse/transforms.py) → [Benchmark](warehouse/sql/streamlit_listing_benchmark.sql) | [Load documents](concierge/load_mongo.py) → [Build vectors](concierge/build_index.py) → [Retrieve and answer](concierge/rag.py) |
 | See the result | Dashboard, Listings & Reviews, Warehouse Analytics | Guest Concierge with listing and review IDs |
 
@@ -41,7 +41,7 @@ python demo.py
 
 The [demo](demo.py) runs the actual benchmark SQL in SQLite against fictional listings. A $75 studio has 21 priced peers and a $101 median. Then it shows the filter and prompt the concierge builds from a fictional review. Retrieval is simulated and no model is called.
 
-## What the project found
+## Project Findings
 
 In the September 2026 NYC snapshot, the mean listed nightly price was **$310.17** and the median was **$182.44**. Expensive listings pull the mean upward. A host can narrow the comparison further by matching similar homes.
 
