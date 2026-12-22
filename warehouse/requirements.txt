@@ -1,0 +1,7 @@
+pyspark==4.0.1
+pyarrow==22.0.0
+SQLAlchemy==2.0.44
+PyMySQL==1.1.2
+pytest==9.0.1
+pandas==2.3.3
+

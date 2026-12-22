@@ -1,0 +1,56 @@
+TableName,ColumnPosition,ColumnName,DataType,IsNullable,ColumnKey,DefaultValue,ReferencedTable,ReferencedColumn,BusinessDefinition
+amenities,1,amenity_id,int,NO,PRI,NULL,NULL,NULL,Unique database identifier for an amenity.
+amenities,2,amenity_name,varchar(512),NO,UNI,NULL,NULL,NULL,Amenity name extracted from listing amenity data.
+calendar,1,listing_id,bigint,NO,PRI,NULL,listings,listing_id,Airbnb listing identifier linked to the listings table.
+calendar,2,date,date,NO,PRI,NULL,NULL,NULL,Calendar date for the listing availability record.
+calendar,3,available,char(1),NO,,NULL,NULL,NULL,Daily availability flag: t = available; f = unavailable. Unavailable does not necessarily mean booked.
+calendar,4,minimum_nights,bigint,YES,,NULL,NULL,NULL,Minimum number of nights required for a stay on this calendar date.
+calendar,5,maximum_nights,bigint,YES,,NULL,NULL,NULL,Maximum number of nights permitted for a stay on this calendar date.
+hosts,1,host_id,bigint,NO,PRI,NULL,NULL,NULL,Unique Airbnb host identifier.
+hosts,2,host_name,varchar(255),YES,,NULL,NULL,NULL,Host display name on Airbnb.
+hosts,3,host_location,varchar(255),YES,,NULL,NULL,NULL,Host-reported location.
+hosts,4,host_is_superhost,char(1),YES,,NULL,NULL,NULL,Indicator of whether the host has Airbnb Superhost status.
+hosts,5,host_identity_verified,char(1),YES,,NULL,NULL,NULL,Indicator of whether the host identity has been verified by Airbnb.
+hosts,6,host_listings_count,int,YES,,NULL,NULL,NULL,"Source-reported host listing count, which may differ from the number of listings in this NYC dataset."
+listing_amenities,1,listing_id,bigint,NO,PRI,NULL,listings,listing_id,Listing identifier linked to the listings table; part of the composite primary key.
+listing_amenities,2,amenity_id,int,NO,PRI,NULL,amenities,amenity_id,Amenity identifier linked to the amenities table; part of the composite primary key.
+listings,1,listing_id,bigint,NO,PRI,NULL,NULL,NULL,Unique Airbnb listing identifier.
+listings,2,host_id,bigint,NO,MUL,NULL,hosts,host_id,Host identifier linked to the hosts table.
+listings,3,listing_name,varchar(500),YES,,NULL,NULL,NULL,Listing title displayed on Airbnb.
+listings,4,neighbourhood,varchar(255),YES,,NULL,NULL,NULL,Neighborhood associated with the listing.
+listings,5,borough,varchar(100),YES,MUL,NULL,NULL,NULL,NYC borough associated with the listing.
+listings,6,property_type,varchar(255),YES,,NULL,NULL,NULL,Type of property as categorized in the source data.
+listings,7,room_type,varchar(100),YES,MUL,NULL,NULL,NULL,"Type of accommodation offered, such as an entire home or private room."
+listings,8,latitude,"decimal(10,7)",YES,,NULL,NULL,NULL,Geographic latitude of the listing in decimal degrees.
+listings,9,longitude,"decimal(10,7)",YES,,NULL,NULL,NULL,Geographic longitude of the listing in decimal degrees.
+listings,10,accommodates,int,YES,,NULL,NULL,NULL,Maximum number of guests the listing can accommodate.
+listings,11,bedrooms,"decimal(6,2)",YES,,NULL,NULL,NULL,Reported number of bedrooms.
+listings,12,beds,"decimal(6,2)",YES,,NULL,NULL,NULL,Reported number of beds.
+listings,13,price,"decimal(12,2)",YES,,NULL,NULL,NULL,Listing-level advertised nightly price in USD at the snapshot; not a daily calendar price or realized rate.
+listings,14,minimum_nights,int,YES,,NULL,NULL,NULL,Listing-level minimum number of nights required per stay.
+listings,15,maximum_nights,bigint,YES,,NULL,NULL,NULL,Listing-level maximum number of nights permitted per stay.
+listings,16,number_of_reviews,int,YES,,NULL,NULL,NULL,Total number of reviews reported for the listing at the snapshot.
+listings,17,review_scores_rating,"decimal(4,2)",YES,,NULL,NULL,NULL,Overall guest review rating reported for the listing.
+listings,18,availability_365,int,YES,,NULL,NULL,NULL,Number of days marked available in the source 365-day availability measure; not confirmed occupancy.
+listings,19,estimated_occupancy_l365d,int,YES,,NULL,NULL,NULL,Source-estimated occupied nights over the preceding 365 days; not an occupancy percentage or confirmed bookings.
+listings,20,estimated_revenue_l365d,"decimal(14,2)",YES,,NULL,NULL,NULL,Source-estimated revenue in USD over the preceding 365 days; not verified revenue or profit.
+listings,21,bathrooms_text,varchar(255),YES,,NULL,NULL,NULL,Source text describing the number and type of bathrooms.
+listings,22,description,longtext,YES,,NULL,NULL,NULL,Property description published for the listing.
+listings,23,amenities,longtext,YES,,NULL,NULL,NULL,Original amenity list stored as text; also represented in the listing_amenities bridge table.
+listings,24,license,varchar(255),YES,,NULL,NULL,NULL,License or registration information reported in the source; missing values do not establish illegality.
+listings,25,review_scores_accuracy,"decimal(4,2)",YES,,NULL,NULL,NULL,Guest review rating for accuracy of the listing description.
+listings,26,review_scores_cleanliness,"decimal(4,2)",YES,,NULL,NULL,NULL,Guest review rating for cleanliness.
+listings,27,review_scores_checkin,"decimal(4,2)",YES,,NULL,NULL,NULL,Guest review rating for the check-in experience.
+listings,28,review_scores_communication,"decimal(4,2)",YES,,NULL,NULL,NULL,Guest review rating for host communication.
+listings,29,review_scores_location,"decimal(4,2)",YES,,NULL,NULL,NULL,Guest review rating for the listing location.
+listings,30,review_scores_value,"decimal(4,2)",YES,,NULL,NULL,NULL,Guest review rating for value.
+listings,31,first_review,date,YES,,NULL,NULL,NULL,Date of the first review reported for the listing.
+listings,32,last_review,date,YES,,NULL,NULL,NULL,Date of the most recent review reported for the listing.
+listings,33,listing_url,text,YES,,NULL,NULL,NULL,URL of the listing page on Airbnb.
+listings,34,picture_url,text,YES,,NULL,NULL,NULL,URL of the listing image.
+reviews,1,listing_id,bigint,NO,MUL,NULL,listings,listing_id,Airbnb listing identifier linked to the listings table.
+reviews,2,review_id,bigint,NO,PRI,NULL,NULL,NULL,Unique Airbnb review identifier.
+reviews,3,date,date,NO,MUL,NULL,NULL,NULL,Date the review was posted according to the source.
+reviews,4,reviewer_id,bigint,YES,,NULL,NULL,NULL,Airbnb identifier of the reviewer.
+reviews,5,reviewer_name,text,YES,,NULL,NULL,NULL,Display name of the reviewer.
+reviews,6,comments,longtext,YES,,NULL,NULL,NULL,Original guest review text; missing comments are retained as NULL and should be excluded from embeddings.
