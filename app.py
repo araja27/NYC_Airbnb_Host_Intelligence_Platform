@@ -26,9 +26,9 @@ import streamlit as st
 import altair as alt
 
 
-# ============================================================
+
 # Part 1: Read the connection settings
-# ============================================================
+
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -54,9 +54,9 @@ except (OSError, ValueError):
     st.stop()
 
 
-# ============================================================
+
 # Part 2: Connect to the warehouse and define helper functions
-# ============================================================
+
 
 def connect_warehouse():
     """Open an encrypted connection to the warehouse."""
@@ -223,9 +223,9 @@ def number(value):
     return f"{int(value):,}"
 
 
-# ------------------------------------------------------------
+
 # Presentation and formatting functions
-# ------------------------------------------------------------
+
 
 # Use readable labels without changing warehouse column names.
 COLUMN_LABELS = {
@@ -408,9 +408,9 @@ def valid_web_url(value):
         return False
 
 
-# ------------------------------------------------------------
+
 # Chart functions
-# ------------------------------------------------------------
+
 
 def bar(frame, category, value, label, domain=None, title=None):
     """Create horizontal bars with readable labels and the input row order."""
@@ -508,9 +508,9 @@ def availability_chart(frame):
     st.altair_chart(chart, use_container_width=True)
 
 
-# ------------------------------------------------------------
+
 # Filtering and calendar functions
-# ------------------------------------------------------------
+
 
 def filter_frame(frame, key, fields):
     """Add filters and return the matching rows."""
@@ -583,9 +583,9 @@ def calendar_rates(frame, group):
     return totals.reset_index()
 
 
-# ------------------------------------------------------------
+
 # Individual listing comparison
-# ------------------------------------------------------------
+
 
 def show_listing_comparison(selected):
     """Show the individual property benchmark using the warehouse."""
@@ -644,9 +644,9 @@ def show_listing_comparison(selected):
     def decimal_value(value):
         return "Unavailable" if pd.isna(value) else f"{value:,.2f}"
 
-    # --------------------------------------------------------
+    
     # Price benchmarking
-    # --------------------------------------------------------
+    
 
     st.subheader("Price benchmark")
 
@@ -676,9 +676,9 @@ def show_listing_comparison(selected):
         "±15% range around the comparable median."
     )
 
-    # --------------------------------------------------------
+    
     # Guest rating benchmarking
-    # --------------------------------------------------------
+    
 
     st.subheader("Guest rating benchmark")
 
@@ -693,9 +693,9 @@ def show_listing_comparison(selected):
         f"{number(row['ComparablesWithRating'])}"
     )
 
-    # --------------------------------------------------------
+    
     # Estimated occupancy benchmarking
-    # --------------------------------------------------------
+    
 
     st.subheader("Estimated occupancy benchmark")
 
@@ -721,9 +721,9 @@ def show_listing_comparison(selected):
         f"{number(row['ComparablesWithOccupancyEstimate'])}"
     )
 
-    # --------------------------------------------------------
+    
     # Estimated revenue benchmarking
-    # --------------------------------------------------------
+    
 
     st.subheader("Estimated annual revenue benchmark")
 
@@ -759,9 +759,9 @@ def show_listing_comparison(selected):
         "or earnings."
     )
 
-    # --------------------------------------------------------
+    
     # Display individual comparable properties
-    # --------------------------------------------------------
+    
 
     st.subheader("Comparable properties")
 
@@ -795,9 +795,9 @@ def show_listing_comparison(selected):
         "The display limit does not change the benchmark calculations."
     )
 
-# ============================================================
+
 # Part 3: Page navigation
-# ============================================================
+
 
 st.title("Airbnb NYC Market Intelligence")
 
@@ -819,9 +819,9 @@ if st.sidebar.button("Refresh loaded data"):
     st.cache_data.clear()
 
 
-# ============================================================
+
 # Part 4: Guest Concierge
-# ============================================================
+
 
 if page == "Guest Concierge":
     import math
@@ -1095,9 +1095,9 @@ if page == "Guest Concierge":
     st.stop()
 
 
-# ============================================================
+
 # Part 5: Warehouse Analytics
-# ============================================================
+
 
 if page == "Warehouse Analytics":
     st.header("Warehouse Analytics")
@@ -1121,9 +1121,9 @@ if page == "Warehouse Analytics":
         horizontal=True,
     )
 
-    # --------------------------------------------------------
+    
     # Borough comparisons
-    # --------------------------------------------------------
+    
 
     if section == "Borough comparisons":
         market = read_query(
@@ -1200,9 +1200,9 @@ if page == "Warehouse Analytics":
                         "bounds are not actual revenue."
                     )
 
-    # --------------------------------------------------------
+    
     # Monthly calendar availability and review activity
-    # --------------------------------------------------------
+    
 
     elif section == "Monthly availability":
         monthly = read_query("SELECT * FROM vw_monthly_price_occupancy")
@@ -1282,9 +1282,9 @@ if page == "Warehouse Analytics":
                     "A lower count in that month is not a full-month decline."
                 )
 
-    # --------------------------------------------------------
+    
     # Market price benchmarks
-    # --------------------------------------------------------
+    
 
     elif section == "Price benchmarks":
         prices = read_query(
@@ -1359,9 +1359,9 @@ if page == "Warehouse Analytics":
                 "the selected listing according to the warehouse's peer rules."
             )
 
-    # --------------------------------------------------------
+    
     # Host concentration by borough
-    # --------------------------------------------------------
+    
 
     elif section == "Host portfolios":
         hosts = read_query("SELECT * FROM vw_host_concentration")
@@ -1388,9 +1388,9 @@ if page == "Warehouse Analytics":
                 "so do not sum borough host counts."
             )
 
-    # --------------------------------------------------------
+    
     # Source-provided occupancy and revenue estimates
-    # --------------------------------------------------------
+    
 
     elif section == "Source estimates":
         estimates = read_query(
@@ -1441,9 +1441,9 @@ if page == "Warehouse Analytics":
                 "is measured in estimated occupied nights, not a percentage."
             )
 
-    # --------------------------------------------------------
+    
     # Detailed guest ratings
-    # --------------------------------------------------------
+    
 
     elif section == "Detailed ratings":
         rating = st.selectbox("Rating", list(RATINGS))
@@ -1492,9 +1492,9 @@ if page == "Warehouse Analytics":
                 "Averages exclude missing ratings and are not weighted by review counts."
             )
 
-    # --------------------------------------------------------
+    
     # Additional Host Intelligence reports
-    # --------------------------------------------------------
+    
 
     st.divider()
 
@@ -1579,9 +1579,9 @@ if page == "Warehouse Analytics":
     st.stop()
 
 
-# ============================================================
+
 # Part 6: Load listings and apply sidebar filters
-# ============================================================
+
 
 with st.spinner("Loading listings from the data warehouse..."):
     try:
@@ -1632,9 +1632,9 @@ if filtered.empty:
     st.stop()
 
 
-# ============================================================
+
 # Part 7: Main dashboard
-# ============================================================
+
 
 if page == "Dashboard":
     st.header("NYC Listings Dashboard")
@@ -1703,9 +1703,9 @@ if page == "Dashboard":
     st.stop()
 
 
-# ============================================================
+
 # Part 8: Listings & Reviews
-# ============================================================
+
 
 st.header("Listings & Reviews")
 
