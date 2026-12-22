@@ -1,6 +1,6 @@
 # NYC Airbnb | Host Intelligence & Guest Concierge
 
-How does a listing’s nightly price compare with similar homes? What did guests say about noise after dark? This project answers those questions in one Streamlit app using two pipelines built on the same [Inside Airbnb](https://insideairbnb.com/get-the-data/) snapshot.
+This project helps Airbnb hosts in New York City explore market prices, compare their properties with competing listings, and make more informed pricing decisions. Guests can ask questions about listings and receive answers that are supported by listing descriptions and guest reviews through a RAG implementation. Both of these features are available on one Streamlit app using two pipelines built on the same [Inside Airbnb](https://insideairbnb.com/get-the-data/) snapshot.
 
 **[Try the offline example](#try-it-offline)** · **[Explore host analytics](warehouse/)** · **[Explore guest concierge](concierge/)** · **[Run Streamlit](RUN.md)**
 
@@ -23,7 +23,7 @@ flowchart TD
     end
     O --> P
     O --> M
-    W --> A["Streamlit analytics"]
+    W --> A["Streamlit Warehouse Analytics"]
     C --> R["Retrieval and OpenAI answer"]
     W -. "Superhost status" .-> R
     R --> B["Streamlit Guest Concierge"]
